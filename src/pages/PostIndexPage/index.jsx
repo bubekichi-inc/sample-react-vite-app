@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
+import { useEffect, useState } from 'react'
 import styles from './PostIndexPage.module.css'
-import { posts } from '../../data/posts'
+import { API_BASE_URL } from '../../constants'
 
 const formatDate = (isoString) => {
   return new Date(isoString).toLocaleDateString('ja-JP', {
@@ -11,6 +12,58 @@ const formatDate = (isoString) => {
 }
 
 export const PostIndexPage = () => {
+  const [posts, setPosts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    const fetchPosts = async () => {
+      try {
+        setLoading(true)
+        setError(null)
+
+        const response = await fetch(`${API_BASE_URL}/posts`)
+
+        if (!response.ok) throw new Error('Failed to fetch posts')
+
+        const { posts } = await response.json()
+
+        setPosts(posts)
+      } catch {
+        setError('記事の取得に失敗しました。')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchPosts()
+  }, [])
+
+  if (loading) {
+    return (
+      <div className={styles.wrapper}>
+        <p className={styles.status}>記事を読み込み中です...</p>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className={styles.wrapper}>
+        <p className={styles.status}>{error}</p>
+      </div>
+    )
+  }
+
+  if (posts.length === 0) {
+    return (
+      <div className={styles.wrapper}>
+        <h1 className={styles.title}>記事一覧</h1>
+        <p className={styles.status}>記事がありません。</p>
+      </div>
+    )
+  }
+
   return (
     <div className={styles.wrapper}>
       <h1 className={styles.title}>記事一覧</h1>
