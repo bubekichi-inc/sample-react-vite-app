@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router'
+import { useEffect, useState } from 'react'
 import styles from './PostDetailPage.module.css'
-import { posts } from '../../data/posts'
+import { API_BASE_URL } from '../../constants'
 
 const formatDate = (isoString) => {
   return new Date(isoString).toLocaleDateString('ja-JP', {
@@ -12,7 +13,58 @@ const formatDate = (isoString) => {
 
 export const PostDetailPage = () => {
   const { id } = useParams()
-  const post = posts.find((item) => String(item.id) === id)
+  const [post, setPost] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    const fetchPost = async () => {
+      try {
+        setLoading(true)
+        setError(null)
+
+        const response = await fetch(`${API_BASE_URL}/posts/${id}`)
+
+        if (response.status === 404) {
+          setPost(null)
+          return
+        }
+
+        if (!response.ok) throw new Error('Failed to fetch post')
+
+        const { post } = await response.json()
+
+        setPost(post)
+      } catch {
+        setError('記事の取得に失敗しました。')
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchPost()
+  }, [id])
+
+  if (loading) {
+    return (
+      <div className={styles.wrapper}>
+        <p className={styles.status}>記事を読み込み中です...</p>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className={styles.wrapper}>
+        <p className={styles.status}>{error}</p>
+        <div className={styles.footerNav}>
+          <Link to="/" className={styles.backLink}>
+            記事一覧へ戻る
+          </Link>
+        </div>
+      </div>
+    )
+  }
 
   if (!post) {
     return (
@@ -24,6 +76,8 @@ export const PostDetailPage = () => {
       </div>
     )
   }
+
+  const categories = Array.isArray(post.categories) ? post.categories : []
 
   return (
     <div className={styles.wrapper}>
@@ -38,7 +92,7 @@ export const PostDetailPage = () => {
           {formatDate(post.createdAt)}
         </time>
         <div className={styles.categories}>
-          {post.categories.map((category) => (
+          {categories.map((category) => (
             <span key={category} className={styles.category}>
               {category}
             </span>
