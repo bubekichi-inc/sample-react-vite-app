@@ -1,5 +1,3 @@
 ## 起動手順
 
-npm install
-↓
-npm run dev
+npm install → npm run dev
