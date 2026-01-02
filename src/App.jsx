@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router'
 import { PostIndexPage } from './pages/PostIndexPage'
+import { PostDetailPage } from './pages/PostDetailPage'
 import { BaseLayout } from './layouts/BaseLayout'
 
 
@@ -9,6 +10,7 @@ function App() {
       <Routes>
         <Route element={<BaseLayout />}>
           <Route path="/" element={<PostIndexPage />} />
+          <Route path="/posts/:id" element={<PostDetailPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
