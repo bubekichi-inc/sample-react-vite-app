@@ -38,7 +38,7 @@ export const PostIndexPage = () => {
                   </div>
                 </div>
                 <h2 className={styles.postTitle}>{post.title}</h2>
-                <div className={styles.excerpt} dangerouslySetInnerHTML={{ __html: post.content}} />
+                <div className={styles.postContent} dangerouslySetInnerHTML={{ __html: post.content}} />
               </div>
             </article>
           </Link>
