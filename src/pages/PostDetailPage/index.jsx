@@ -85,7 +85,6 @@ export const PostDetailPage = () => {
         src={post.thumbnailUrl}
         alt={`${post.title} thumbnail`}
         className={styles.thumbnail}
-        loading="lazy"
       />
       <div className={styles.meta}>
         <time className={styles.date} dateTime={post.createdAt}>

@@ -75,7 +75,6 @@ export const PostIndexPage = () => {
                 src={post.thumbnailUrl}
                 alt={`${post.title} thumbnail`}
                 className={styles.thumbnail}
-                loading="lazy"
               />
               <div className={styles.body}>
                 <div className={styles.meta}>
