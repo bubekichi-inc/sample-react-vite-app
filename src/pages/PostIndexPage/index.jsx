@@ -44,7 +44,7 @@ export const PostIndexPage = () => {
                 </div>
               </div>
               <h2 className={styles.postTitle}>{post.title}</h2>
-              <p className={styles.excerpt}>{makeExcerpt(post.content)}</p>
+              <div className={styles.excerpt} dangerouslySetInnerHTML={{ __html: makeExcerpt(post.content) }} />
             </div>
           </article>
         ))}
